@@ -1,6 +1,7 @@
 # Python
 __pycache__/
 *.pyc
+.pytest_cache/
 .venv/
 venv/
 
@@ -22,6 +23,7 @@ data/processed/*
 *.npy
 *.pkl
 *.index
+*.db
 
 # React
 frontend/node_modules/

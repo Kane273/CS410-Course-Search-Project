@@ -1,0 +1,29 @@
+[
+  {
+    "chunk_id": "sample_001",
+    "title": "Ranking Algorithms",
+    "course": "CS410",
+    "doc_type": "transcript",
+    "source_file": "sample_01.txt",
+    "text": "BM25 ranks documents based on term frequency and document length.",
+    "tokens": ["bm25", "ranks", "documents", "based", "on", "term", "frequency", "and", "document", "length"]
+  },
+  {
+    "chunk_id": "sample_002",
+    "title": "Vector Space Model",
+    "course": "CS410",
+    "doc_type": "transcript",
+    "source_file": "sample_02.txt",
+    "text": "TF-IDF measures term importance across a collection of documents.",
+    "tokens": ["tf", "idf", "measures", "term", "importance", "across", "a", "collection", "of", "documents"]
+  },
+  {
+    "chunk_id": "sample_003",
+    "title": "Search Evaluation",
+    "course": "CS410",
+    "doc_type": "transcript",
+    "source_file": "sample_03.txt",
+    "text": "Precision and recall measure the effectiveness of information retrieval systems.",
+    "tokens": ["precision", "and", "recall", "measure", "the", "effectiveness", "of", "information", "retrieval", "systems"]
+  }
+]
