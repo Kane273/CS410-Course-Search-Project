@@ -1,34 +1,32 @@
 from flask import Flask, Blueprint, request, jsonify
+from backend.search.bm25 import search_bm25
+from backend.search.tfidf import search_tfidf
 
 api = Blueprint("api", __name__)
 
+
 @api.get("/search")
 def search():
-    query = request.args.get("q", "")
+    query = request.args.get("q", "").strip()
+    method = request.args.get("method", "bm25")
 
-    if not query.strip():
+    if not query:
         return jsonify([])
 
-    return jsonify([
-        {
-            "chunk_id": "lecture_03_001",
-            "title": "Lecture 3 - Information Retrieval",
-            "course": "CS410",
-            "doc_type": "transcript",
-            "source_file": "lecture_03.txt",
-            "text": "Information retrieval is the process of finding relevant documents.",
-            "score": 8.42
-        },
-        {
-            "chunk_id": "lecture_05_002",
-            "title": "Lecture 5 - Ranking Algorithms",
-            "course": "CS410",
-            "doc_type": "transcript",
-            "source_file": "lecture_05.txt",
-            "text": "BM25 ranks documents based on their relevance to a query.",
-            "score": 6.25
-        }
-    ])
+    if method not in ("bm25", "tfidf"):
+        return jsonify({"error": "Invalid ranking method"}), 400
+
+    try:
+        if method == "tfidf":
+            results = search_tfidf(query)
+        else:
+            results = search_bm25(query)
+
+        return jsonify(results)
+
+    except FileNotFoundError:
+        return jsonify({"error": "chunks.json not found"}), 503
+
 
 app = Flask(__name__)
 app.register_blueprint(api)
