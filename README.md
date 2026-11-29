@@ -2,6 +2,8 @@
 
 Search engine for lecture transcripts and PDF course materials.
 
+<img width="939" height="673" alt="image" src="https://github.com/user-attachments/assets/f802e270-a380-45e0-ae17-08f798b75677" />
+
 ## Planned Stack
 
 - React + Vite
