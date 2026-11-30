@@ -75,3 +75,33 @@ mark {
 article p {
     line-height: 1.6;
 }
+
+details {
+    margin: 12px 0;
+}
+
+summary {
+    color: #2563eb;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+details .read-less {
+    display: none;
+}
+
+details[open] .read-more {
+    display: none;
+}
+
+details[open] .read-less {
+    display: inline;
+}
+
+article:has(details[open]) .result-preview {
+    display: none;
+}
+
+details p {
+    white-space: pre-wrap;
+}
