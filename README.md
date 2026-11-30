@@ -2,7 +2,7 @@
 
 Search engine for lecture transcripts and PDF course materials.
 
-<img width="939" height="673" alt="image" src="https://github.com/user-attachments/assets/f802e270-a380-45e0-ae17-08f798b75677" />
+<img width="903" height="970" alt="image" src="https://github.com/user-attachments/assets/047f4f8d-7f7c-47ec-abb6-c8b80d71431c" />
 
 ## Planned Stack
 
