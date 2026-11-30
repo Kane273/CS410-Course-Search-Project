@@ -14,6 +14,14 @@ function highlight(text, query) {
     )
 }
 
+function preview(text, limit = 250) {
+    if (text.length <= limit) return text
+
+    const end = text.lastIndexOf(' ', limit)
+
+    return text.slice(0, end > 0 ? end : limit).trimEnd() + '...'
+}
+
 function App() {
     const [query, setQuery] = useState('')
     const [method, setMethod] = useState('bm25')
@@ -107,7 +115,20 @@ function App() {
 
                     <small>{result.course}</small>
 
-                    <p>{highlight(result.text, submittedQuery)}</p>
+                    <p className="result-preview">
+                        {highlight(preview(result.text), submittedQuery)}
+                    </p>
+
+                    {result.text.length > 25 && (
+                        <details>
+                            <summary>
+                                <span className="read-more">Read full passage</span>
+                                <span className="read-less">Show less</span>
+                            </summary>
+
+                            <p>{highlight(result.text, submittedQuery)}</p>
+                        </details>
+                    )}
 
                     <div className="result-source">
                         <small>Source: {result.source_file}</small>
