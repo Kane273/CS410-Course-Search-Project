@@ -2,6 +2,18 @@ import React, { useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import './style.css'
 
+function highlight(text, query) {
+    const terms = new Set(
+        query.toLowerCase().match(/[\p{L}\p{N}_]+/gu) || []
+    )
+
+    return text.split(/([\p{L}\p{N}_]+)/gu).map((part, index) =>
+        terms.has(part.toLowerCase())
+            ? <mark key={index}>{part}</mark>
+            : part
+    )
+}
+
 function App() {
     const [query, setQuery] = useState('')
     const [method, setMethod] = useState('bm25')
@@ -9,6 +21,7 @@ function App() {
     const [error, setError] = useState('')
     const [loading, setLoading] = useState(false)
     const [elapsed, setElapsed] = useState(null)
+    const [submittedQuery, setSubmittedQuery] = useState('')
 
     async function search(event) {
         event.preventDefault()
@@ -19,6 +32,7 @@ function App() {
         setResults([])
         setElapsed(null)
         setLoading(true)
+        setSubmittedQuery(query.trim())
 
         const start = performance.now()
         const params = new URLSearchParams({
@@ -82,13 +96,22 @@ function App() {
                 <p>No results found. Try a different query.</p>
             )}
 
-            {results.map(result => (
+            {results.map((result, index) => (
                 <article key={result.chunk_id}>
-                    <h2>{result.title}</h2>
-                    <small>{result.course} | {result.doc_type}</small>
-                    <p>{result.text}</p>
-                    <small>Source: {result.source_file}</small>
-                    <p>Score: {result.score}</p>
+                    <div className="result-header">
+                        <small>#{index + 1} · {result.doc_type}</small>
+                        <small>Score: {result.score.toFixed(3)}</small>
+                    </div>
+
+                    <h2>{highlight(result.title, submittedQuery)}</h2>
+
+                    <small>{result.course}</small>
+
+                    <p>{highlight(result.text, submittedQuery)}</p>
+
+                    <div className="result-source">
+                        <small>Source: {result.source_file}</small>
+                    </div>
                 </article>
             ))}
         </main>
