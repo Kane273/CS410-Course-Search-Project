@@ -12,6 +12,8 @@ venv/
 data/raw/*
 !data/raw/transcripts/
 !data/raw/books/
+data/raw/transcripts/*
+data/raw/books/*
 !data/raw/transcripts/.gitkeep
 !data/raw/books/.gitkeep
 
