@@ -1,57 +1,57 @@
 import json
 from pathlib import Path
-#pdf extraction lib
-import pymupdf
-##CS 410 
-##fall 2026
-#start from the repo folder so the script can find the input and output folders
-project_root = Path(__file__).resolve().parents[1]
-transcripts_dir = project_root / "data" / "raw" / "transcripts"
-output_path = project_root / "data" / "processed" / "documents.json"
-books_dir = project_root / "data" / "raw" / "books"
-documents = []
+from typing import Any
 
-#sort the files so the documents show up in the same order each run
-for transcript_path in sorted(transcripts_dir.glob("*.txt")):
-    #read the transcript and keep its line breaks for the cleaning step
-    text = transcript_path.read_text(encoding="utf-8-sig")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+DOCUMENTS_PATH = PROJECT_ROOT / "data" / "documents.json"
 
-    #week 2 postings use document ids to tell us which documents contain a term
-    #use the file name for a repeatable id and keep the source for the search results
-    document = {
-        "doc_id": f"transcript_{transcript_path.stem}",
-        "course": "CS410",
-        "doc_type": "transcript",
-        "title": transcript_path.stem.replace("_", " ").title(),
-        "source_file": transcript_path.name,
-        "text": text,
-    }
-    documents.append(document)
-for pdf_path in sorted(books_dir.glob("*.pdf")):
-    pages = []
 
-    #read one page at a time and keep empty pages in their original spots
-    with pymupdf.open(pdf_path) as pdf:
-        for page in pdf:
-            pages.append(page.get_text(sort=True))
+def validate_document(document: Any, index: int) -> None:
+    if not isinstance(document, dict):
+        raise TypeError(f"Document {index} must be a JSON object.")
+    
+    document_id = document.get("doc_id")
+    text = document.get("text")
 
-    #mark the page breaks so the chunker can keep track of page numbers
-    text = "\f".join(pages)
+    if not isinstance(document_id, str) or not document_id.strip():
+        raise ValueError(f"Document {index} must have a non-empty string 'doc_id'.")
 
-    document = {
-        "doc_id": f"pdf_{pdf_path.stem}",
-        "course": "CS410",
-        "doc_type": "pdf",
-        "title": pdf_path.stem.replace("_", " ").title(),
-        "source_file": pdf_path.name,
-        "text": text,
-    }
-    #save the transcripts and pdfs in one file for the cleaning step
-    documents.append(document)
+    if not isinstance(text, str) or not text.strip():
+        raise ValueError(f"Document {index} must contain non-empty text.")
 
-#save all the transcripts in one file for the cleaning step
-output_path.parent.mkdir(parents=True, exist_ok=True)
-with output_path.open("w", encoding="utf-8") as output_file:
-    json.dump(documents, output_file, ensure_ascii=False, indent=2)
 
-print(f"saved {len(documents)} documents to data/processed/documents.json")
+def load_documents(path: Path = DOCUMENTS_PATH) -> list[dict[str, Any]]:
+    try:
+        with path.open("r", encoding="utf-8") as input_file:
+            documents = json.load(input_file)
+    except FileNotFoundError as file_error:
+        raise FileNotFoundError(f"Could not find the document file: {path}") from file_error
+    except (json.JSONDecodeError, UnicodeDecodeError) as decode_error:
+        raise ValueError(f"Could not read valid JSON from {path}: {decode_error}") from decode_error
+    
+    if not isinstance(documents, list):
+        raise TypeError(f"Expected a list of documents in {path}.")
+
+    seen_document_ids: set[str] = set()
+
+    for index, document in enumerate(documents):
+        validate_document(document, index)
+
+        document_id = document["doc_id"]
+
+        if document_id in seen_document_ids:
+            raise ValueError(f"Document {index} has duplicate doc_id {document_id!r}.")
+        
+        seen_document_ids.add(document_id)
+
+    return documents
+
+
+def main() -> None:
+    documents = load_documents()
+    print(f"Loaded {len(documents)} documents from {DOCUMENTS_PATH}")
+
+
+if __name__ == "__main__":
+    main()
+
