@@ -16,6 +16,8 @@ RESULT_FIELDS = (
     "course",
     "doc_type",
     "source_file",
+    "section",
+    "page",
     "text",
 )
 INPUT_FIELDS = (
@@ -116,6 +118,8 @@ def search_bm25(
             "course": chunk["course"],
             "doc_type": chunk["doc_type"],
             "source_file": chunk["source_file"],
+            "section": chunk.get("section"),
+            "page": chunk.get("page"),
             "text": chunk["text"],
         }
         for index in ranked_indexes

@@ -100,6 +100,8 @@ def search_tfidf(query: str, top_k: int = 10) -> list[dict[str, Any]]:
             "course": chunk["course"],
             "doc_type": chunk["doc_type"],
             "source_file": chunk["source_file"],
+            "section": chunk.get("section"),
+            "page": chunk.get("page"),
             "text": chunk["text"],
         }
         for index in ranked_indexes

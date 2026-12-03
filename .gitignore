@@ -16,6 +16,9 @@ data/raw/transcripts/*
 data/raw/books/*
 !data/raw/transcripts/.gitkeep
 !data/raw/books/.gitkeep
+!data/raw/slides/
+data/raw/slides/*
+!data/raw/slides/.gitkeep
 
 # Generated data
 data/processed/*
