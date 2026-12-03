@@ -7,6 +7,8 @@ from typing import Any
 
 from rank_bm25 import BM25Okapi
 
+from pipeline.build_index import tokenize
+
 
 DATA_PATH = Path(__file__).resolve().parents[2] / "data" / "processed" / "chunks.json"
 RESULT_FIELDS = (
@@ -102,10 +104,18 @@ def search_bm25(
         raise ValueError("b must be between 0 and 1")
 
     chunks, bm25 = _load_index(k1=k1, b=b)
-    query_tokens = query.lower().split()
+    query_tokens = tokenize(query)
+    if not query_tokens:
+        return []
+
+    query_token_set = set(query_tokens)
     scores = bm25.get_scores(query_tokens)
     ranked_indexes = sorted(
-        range(len(chunks)),
+        (
+            index
+            for index, chunk in enumerate(chunks)
+            if not query_token_set.isdisjoint(chunk["tokens"])
+        ),
         key=lambda index: scores[index],
         reverse=True,
     )[:top_k]

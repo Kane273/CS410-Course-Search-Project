@@ -87,7 +87,7 @@ def search_tfidf(query: str, top_k: int = 10) -> list[dict[str, Any]]:
     query_matrix = vectorizer.transform([query])
     scores = cosine_similarity(query_matrix, document_matrix).flatten()
     ranked_indexes = sorted(
-        range(len(chunks)),
+        (index for index in range(len(chunks)) if scores[index] > 0.0),
         key=lambda index: scores[index],
         reverse=True,
     )[:top_k]
