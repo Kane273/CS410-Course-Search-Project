@@ -131,7 +131,10 @@ function App() {
                     )}
 
                     <div className="result-source">
-                        <small>Source: {result.source_file}</small>
+                        <small>Source: {result.source_file}
+                                {result.section && ` · ${result.section}`}
+                                {result.page != null && ` · PDF page ${result.page}`}
+                        </small>
                     </div>
                 </article>
             ))}
