@@ -1,0 +1,152 @@
+[
+  {
+    "query": "how is an inverted index built",
+    "relevant_chunks": [
+      "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0011",
+      "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p168_0007",
+      "transcript_Lesson 2.5 System Implementation - Inverted Index Construction_0000",
+      "transcript_Lesson 5.5 Web Indexing_0006",
+      "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0010",
+      "pdf_Lesson 2.5 System Implementation - Inverted Index Construction_0002"
+    ]
+  },
+  {
+  "query": "why do we need smoothing if a word isn't in the document",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0047",
+    "transcript_Lesson 4.4 Statistical Language Model - Part 1_0001",
+    "transcript_Lesson 4.6 Smoothing Methods - Part 1_0000",
+    "transcript_Lesson 4.5 Statistical Language Model - Part 2_0002",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0062",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0054",
+    "transcript_Lesson 4.6 Smoothing Methods - Part 1_0001",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0048"
+  ]
+},
+{
+  "query": "why do common words get a lower weight in tf idf",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0021",
+    "transcript_Lesson 4.5 Statistical Language Model - Part 2_0001",
+    "transcript_7.9 Paradigmatic Relation Discovery Part 2_0005",
+    "transcript_Lesson 2.1 Vector Space Model - Improved Instantiation_0003",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0052",
+    "transcript_Lesson 2.1 Vector Space Model - Improved Instantiation_0004"
+  ]
+},
+{
+  "query": "precision at 10 vs average precision",
+  "relevant_chunks": [
+    "pdf_Lesson 3.4 Evaluation of TR Systems - Evaluating Ranked Lists - Part 2_0002",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p188_0010",
+    "pdf_Lesson 3.3 Evaluation of TR Systems - Evaluating Ranked Lists - Part 1_0004",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p188_0016",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p188_0014"
+  ]
+},
+{
+  "query": "single link complete link average link",
+  "relevant_chunks": [
+    "pdf_9.5 Text Clustering Similarity-based Approaches_0008",
+    "pdf_9.5 Text Clustering Similarity-based Approaches_0007",
+    "pdf_9.5 Text Clustering Similarity-based Approaches_0006",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p296_0009",
+    "transcript_9.5 Text Clustering Similarity-based Approaches_0002",
+    "transcript_9.5 Text Clustering Similarity-based Approaches_0003",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p296_0010"
+  ]
+},
+{
+  "query": "how does pagerank use links from other pages",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0015",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0016",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0017",
+    "transcript_Lesson 5.6 Link Analysis - Part 1_0002",
+    "transcript_Lesson 5.6 Link Analysis - Part 1_0003"
+  ]
+},
+{
+  "query": "how does rocchio use documents i marked relevant",
+  "relevant_chunks": [
+    "pdf_Lesson 5.2 Feedback in Vector Space Model - Rocchio_0003",
+    "transcript_Lesson 5.2 Feedback in Vector Space Model - Rocchio_0000",
+    "transcript_Lesson 5.2 Feedback in Vector Space Model - Rocchio_0001",
+    "transcript_Lesson 5.2 Feedback in Vector Space Model - Rocchio_0002",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p154_0002",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p154_0004",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p154_0005"
+  ]
+},
+{
+  "query": "user based vs item based collaborative filtering",
+  "relevant_chunks": [
+    "transcript_Lesson 6.7 Recommender Systems Collaborative Filtering - Part 1_0000",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p242_0012",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p242_0001"
+  ]
+},
+{
+  "query": "what happens in the e step for topic models",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0051",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0053",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0060",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0067",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0069",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p350_0071",
+    "transcript_8.10 (Optional) Probabilistic Latent Semantic Analysis (PLSA) Part 2_0002",
+    "pdf_8.6 Probabilistic Topic Models Expectation-Maximization Algorithm Part 1_0005",
+    "pdf_8.7 Probabilistic Topic Models Expectation-Maximization Algorithm Part 2_0005",
+    "pdf_8.8 Probabilistic Topic Models Expectation-Maximization Algorithm Part 3_0005"
+  ]
+},
+{
+  "query": "how does bm25 use document length",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p108_0030"
+  ]
+},
+{
+  "query": "why does repeating a word not keep increasing the score the same amount",
+  "relevant_chunks": [
+    "transcript_Lesson 2.2 TF Transformation_0000"
+  ]
+},
+{
+  "query": "how does a web crawler decide what page to visit next",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0001",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0002",
+    "transcript_Lesson 5.4 Web Search Introduction & Web Crawler_0001",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p212_0004"
+  ]
+},
+{
+  "query": "how do we check if a set of clusters is good",
+  "relevant_chunks": [
+    "transcript_9.6 Text Clustering Evaluation_0000",
+    "transcript_9.6 Text Clustering Evaluation_0001",
+    "transcript_9.6 Text Clustering Evaluation_0003",
+    "pdf_9.6 Text Clustering Evaluation_0003",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p296_0028"
+  ]
+},
+{
+  "query": "what is text classification",
+  "relevant_chunks": [
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p42_0019",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p42_0020",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p320_0006",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p320_0007",
+    "pdf_Text Data Management and Analysis A Practical Introduction to Information Retrieval and Text Mining_p410_0009"
+  ]
+},
+{
+  "query": "how does a search engine handle a word that can mean two things",
+  "relevant_chunks": [
+    "transcript_Lesson 6.4 Future of Web Search_0000"
+  ]
+}
+]
+
