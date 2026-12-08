@@ -1,9 +1,4 @@
 # Course Search Engine
-
-Search engine for lecture transcripts and PDF course materials.
-
-<img width="903" height="970" alt="image" src="https://github.com/user-attachments/assets/047f4f8d-7f7c-47ec-abb6-c8b80d71431c" />
-
 ## Evaluation
 
 We tested BM25 and TF IDF on 15 CS410 queries. For each query we combined the top 10 results from both methods and judged each unique passage for relevance.
@@ -22,6 +17,11 @@ The queries and judgments are in [evaluation/evaluations.json](evaluation/evalua
 ```command line
 py -m evaluation.evaluate
 ```
+
+Search engine for lecture transcripts and PDF course materials.
+
+<img width="903" height="970" alt="image" src="https://github.com/user-attachments/assets/047f4f8d-7f7c-47ec-abb6-c8b80d71431c" />
+
 ## Planned Stack
 
 - React + Vite
